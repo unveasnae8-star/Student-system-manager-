@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="km">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">S</div>
+    <div><h1>Student Management</h1><p>Private · Local browser storage</p></div>
+    <span class="private-tag">PRIVATE</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">STUDENT SYSTEM</p>
+        <h2>គ្រប់គ្រងព័ត៌មានសិស្ស</h2>
+        <p class="muted">បញ្ចូល ស្វែងរក កែប្រែ លុប និងតម្រៀបពិន្ទុសិស្ស។</p>
+      </div>
+      <div class="intro-icon">🎓</div>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card"><span>សិស្សសរុប</span><strong id="totalCount">0</strong><small>នាក់</small></article>
+      <article class="stat-card"><span>ពិន្ទុមធ្យម</span><strong id="averageScore">0.00</strong><small>ពិន្ទុ</small></article>
+      <article class="stat-card"><span>ពិន្ទុខ្ពស់បំផុត</span><strong id="highestScore">—</strong><small>ពិន្ទុ</small></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">RECORD DATA</p><h3 id="formTitle">បញ្ចូលសិស្សថ្មី</h3></div><span class="step-badge">01</span></div>
+      <form id="studentForm" class="student-form">
+        <label>លេខសម្គាល់ (ID)<input id="studentId" type="number" min="1" step="1" placeholder="ឧ. 1001" required></label>
+        <label>ឈ្មោះសិស្ស<input id="studentName" type="text" maxlength="80" placeholder="បញ្ចូលឈ្មោះ" required></label>
+        <label>ភេទ<select id="studentGender"><option value="">មិនបានបញ្ជាក់</option><option value="ប្រុស">ប្រុស</option><option value="ស្រី">ស្រី</option><option value="ផ្សេងៗ">ផ្សេងៗ</option></select></label>
+        <label>ពិន្ទុ<input id="studentScore" type="number" min="0" max="100" step="0.01" placeholder="0 - 100" required></label>
+        <div class="form-actions"><button class="primary" id="saveButton" type="submit">＋ រក្សាទុកសិស្ស</button><button class="secondary hidden" id="cancelEdit" type="button">បោះបង់</button></div>
+      </form>
+      <p class="form-note">ID ត្រូវតែខុសគ្នា ហើយពិន្ទុត្រូវនៅចន្លោះ 0–100។</p>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div><p class="eyebrow">STUDENT DIRECTORY</p><h3>បញ្ជីសិស្ស</h3></div>
+        <button id="exportButton" class="secondary">↓ Export CSV</button>
+      </div>
+      <div class="filters">
+        <input id="searchInput" type="search" placeholder="ស្វែងរកតាម ID ឬឈ្មោះ...">
+        <select id="sortSelect" aria-label="តម្រៀប"><option value="newest">លំដាប់បញ្ចូល</option><option value="score-desc">ពិន្ទុខ្ពស់ទៅទាប</option><option value="score-asc">ពិន្ទុទាបទៅខ្ពស់</option><option value="name">ឈ្មោះ A–Z</option><option value="id">ID តូចទៅធំ</option></select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ល.រ</th><th>ID</th><th>ឈ្មោះ</th><th>ភេទ</th><th>ពិន្ទុ</th><th>ចំណាត់ថ្នាក់</th><th>សកម្មភាព</th></tr></thead>
+          <tbody id="studentRows"><tr><td colspan="7" class="empty">មិនទាន់មានទិន្នន័យសិស្សទេ។</td></tr></tbody>
+        </table>
+      </div>
+      <p class="table-foot" id="resultCount">បង្ហាញ 0 នាក់</p>
+    </section>
+
+    <section class="privacy-note">
+      <strong>🔒 ចំណាំអំពីភាពឯកជន</strong>
+      <p>ទិន្នន័យរក្សាទុកក្នុង LocalStorage របស់ Browser លើឧបករណ៍នេះប៉ុណ្ណោះ។ វាមិន Sync ទៅឧបករណ៍ផ្សេងទេ។ កុំប្រើសម្រាប់ទិន្នន័យសម្ងាត់ខ្ពស់។ សូម Export CSV ដើម្បី Backup មុនលុប Browser data។</p>
+    </section>
+    <footer>Student Management System · Built from your C++ project concept</footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
